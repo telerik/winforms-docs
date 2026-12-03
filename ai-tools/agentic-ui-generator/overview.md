@@ -157,7 +157,7 @@ After saving the file, restart Visual Studio and enable the `telerik-winforms-as
 
 #### Global Setup
 
-To enable the server globally for all projects, add the `.mcp.json` file to your user directory (`%USERPROFILE%`, e.g., `C:\Users\YourName\.mcp.json`). The same distinction applies: use the executable path for .NET 10.
+To enable the server globally for all projects, add the `.mcp.json` file to your user directory (`%USERPROFILE%`, e.g., `C:\Users\YourName\.mcp.json`). Use the same `dnx` command and arguments shown in the .NET 10 workspace configuration above.
 
 
 ### License Configuration
