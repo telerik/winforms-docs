@@ -13,6 +13,8 @@ position: 3
 
 The Telerik WinForms MCP server exposes the following migration-specific tools for the converter. The AI agent calls these tools automatically in a sequence when you prompt it to migrate your application. You do not call the tools manually — the AI agent manages the workflow for you.
 
+Before you use the tools, [install and configure the Telerik WinForms MCP server]({%slug agentic-ui-generator-overview%}#how-to-install-the-telerik-winforms-mcp-server). `telerik-winforms-assistant` is the server name used in the configuration examples.
+
 ## Tool: telerik_get_migration_plan
 
 It is the starting point for migration. Returns the recommended migration workflow, critical rules, and anti-patterns to avoid. The AI agent calls this tool first before starting any migration.
