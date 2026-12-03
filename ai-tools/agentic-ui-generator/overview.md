@@ -62,7 +62,7 @@ To use the **Telerik WinForms MCP Server** you need:
 | Target Runtime | Required SDK | Invocation Method | Notes |
 |----------------|--------------|-------------------|-------|
 | **.NET 10 (Recommended)** | .NET 10 SDK (Preview 6 or newer) | `dnx` dynamic execution | Simplest approach; no prior install step |
-| .NET 8 / .NET 9 | .NET 8 or .NET 9 SDK | Local dotnet tool (`telerik-winforms-assistant.exe`) | `dnx` not supported; install tool manually |
+| .NET 8 / .NET 9 | .NET 8 or .NET 9 SDK | .NET tool (`telerik-winforms-mcp.exe`) | `dnx` not supported; install tool manually |
 
 ### License Requirements
 
@@ -96,7 +96,7 @@ This command automatically creates or updates the `.mcp.json` configuration file
 
 Another approach to install the Telerik WinForms MCP Server is to use .NET 10 or .NET 8/9 commands.
 
-Beginning with **.NET 10** it can be executed directly via the `dnx` command. For .NET 8 and .NET 9 (where `dnx` is not available) you can install it as a local dotnet tool and invoke its executable.
+Beginning with **.NET 10** it can be executed directly via the `dnx` command. For .NET 8 and .NET 9 (where `dnx` is not available), install it as a .NET tool at a chosen path and invoke its executable.
 
 ### Summary of Installation Approaches
 
@@ -104,8 +104,8 @@ Beginning with **.NET 10** it can be executed directly via the `dnx` command. Fo
 |--------|------------|---------|
 | Availability of `dnx` | Not available | Available |
 | Install Command | `dotnet tool install --tool-path ./.tools Telerik.WinForms.MCP` | None (resolved on demand) |
-| Executable Path | `./.tools/telerik-winforms-assistant.exe` | Handled by `dnx` |
-| .mcp.json Command | `.\\.tools\\telerik-winforms-assistant.exe` | `dnx` |
+| Executable Path | `./.tools/telerik-winforms-mcp.exe` | Handled by `dnx` |
+| .mcp.json Command | `.\\.tools\\telerik-winforms-mcp.exe` | `dnx` |
 | .mcp.json Args | _None_ | `Telerik.WinForms.MCP`, `--yes` |
 | Update Version | Re-run tool install with `--version` or `tool update` | Handled by latest package resolved by `dnx` |
 | Offline Use | Requires prior tool install | Requires prior NuGet cache warm-up |
@@ -118,7 +118,7 @@ No manual install step is needed. The `dnx` command will download and execute th
 
 ##### .NET 8 / .NET 9
 
-Install the MCP server as a local tool in your solution root (or another chosen path):
+Install the MCP server as a .NET tool in your solution root (or another chosen path):
 
 ```powershell
 dotnet tool install --tool-path ./.tools Telerik.WinForms.MCP
@@ -130,7 +130,7 @@ If updating:
 dotnet tool update --tool-path ./.tools Telerik.WinForms.MCP
 ```
 
-This creates the executable at `./.tools/telerik-winforms-assistant.exe`.
+This creates the executable at `./.tools/telerik-winforms-mcp.exe`. The server name in the configuration can still be `telerik-winforms-assistant`.
 
 #### Configure the MCP Server (.mcp.json)
 
@@ -149,14 +149,14 @@ Use these settings when configuring the server in your MCP client:
 
 ##### .NET 8 / .NET 9 Configuration (`.mcp.json`)
 
-Add a `.mcp.json` file to your solution root (or to `%USERPROFILE%` for global usage):
+Add a `.mcp.json` file to your solution root:
 
 ```json
 {
   "servers": {
     "telerik-winforms-assistant": {
       "type": "stdio",
-      "command": ".\\.tools\\telerik-winforms-assistant.exe",
+      "command": ".\\.tools\\telerik-winforms-mcp.exe",
       "env": {
         "TELERIK_LICENSE_PATH": "THE_PATH_TO_YOUR_LICENSE_FILE"
       }
@@ -200,7 +200,7 @@ Add a `.mcp.json` file to your solution (root) folder. Choose the variant that m
   "servers": {
     "telerik-winforms-assistant": {
       "type": "stdio",
-      "command": ".\\.tools\\telerik-winforms-assistant.exe",
+      "command": ".\\.tools\\telerik-winforms-mcp.exe",
       "env": {
         "TELERIK_LICENSE_PATH": "THE_PATH_TO_YOUR_LICENSE_FILE"
       }
@@ -216,7 +216,7 @@ After saving the file, restart Visual Studio and enable the `telerik-winforms-as
 
 #### Global Setup
 
-To enable the server globally for all projects, add the `.mcp.json` file to your user directory (`%USERPROFILE%`, e.g., `C:\Users\YourName\.mcp.json`). The same distinction applies: use the executable path for .NET 8/9, or `dnx` for .NET 10.
+To enable the server globally for all projects, add the `.mcp.json` file to your user directory (`%USERPROFILE%`, e.g., `C:\Users\YourName\.mcp.json`). For .NET 8/9, set `command` to the absolute path of the installed `telerik-winforms-mcp.exe` executable. For .NET 10, use `dnx`.
 
 
 ### License Configuration
@@ -251,25 +251,7 @@ For complete setup instructions, see [Use MCP servers in Visual Studio](https://
 
 #### Workspace-Specific Setup in Visual Studio:
 
-1. Add `.mcp.json` to your solution folder:
-
- ```json
- {
-   "inputs": [],
-   "servers": {
-     "telerik-winforms-assistant": {
-       "type": "stdio",
-       "command": "npx",
-       "args": ["-y", "@progress/telerik-winforms-mcp@latest"],
-       "env": {
-         "TELERIK_LICENSE_PATH": "THE_PATH_TO_YOUR_LICENSE_FILE",
-         // or
-         "TELERIK_LICENSE": "YOUR_LICENSE_KEY"
-       }
-     }
-   }
- }
- ```
+1. Add `.mcp.json` to your solution folder. Use the [configuration example](#configure-mcp-server-for-a-specific-workspace) for your .NET SDK.
 
 2. Restart Visual Studio.
 3. Enable the `telerik-winforms-assistant` tool in the [Copilot Chat window's tool selection dropdown](https://learn.microsoft.com/en-us/visualstudio/ide/mcp-servers?view=vs-2022#configuration-example-with-github-mcp-server).
@@ -278,7 +260,7 @@ For complete setup instructions, see [Use MCP servers in Visual Studio](https://
 
 #### Global Setup:
 
-Add the `.mcp.json` file to your user directory (`%USERPROFILE%`, e.g., `C:\Users\YourName\.mcp.json`).
+Follow the [global setup instructions](#global-setup) to add the `.mcp.json` file to your user directory.
 
 ### Usage
 

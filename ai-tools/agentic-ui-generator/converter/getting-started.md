@@ -19,6 +19,8 @@ Before you start, ensure you have the following [Converter prerequisites]({%slug
 
 ### Configure MCP server in Visual Studio
 
+For .NET 8 or .NET 9, [install the MCP server]({%slug agentic-ui-generator-overview%}#server-installation) before you configure it.
+
 1. Add `.mcp.json` to your solution folder. Choose the variant that matches your target .NET runtime:
 
 <TabStrip>
@@ -47,7 +49,7 @@ Before you start, ensure you have the following [Converter prerequisites]({%slug
   "servers": {
     "telerik-winforms-assistant": {
       "type": "stdio",
-      "command": ".\\.tools\\telerik-winforms-assistant.exe",
+      "command": ".\\.tools\\telerik-winforms-mcp.exe",
       "env": {
         "TELERIK_LICENSE_PATH": "THE_PATH_TO_YOUR_LICENSE_FILE"
       }
