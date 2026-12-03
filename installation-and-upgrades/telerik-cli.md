@@ -204,6 +204,8 @@ telerik mcp config winforms --ide visualstudio
 ```
 This command installs and configures only the Telerik WinForms MCP server and targets only Visual Studio by creating or updating the `.mcp.json` file with the WinForms MCP entry.
 
+After registering the server, follow the [Telerik WinForms MCP Server setup and usage guide]({%slug agentic-ui-generator-overview%}) for prerequisites, enabling the server in your IDE, and example prompts.
+
 ### JSON Output for Scripts and CI
 
 Use `--json` to return machine-readable output:
