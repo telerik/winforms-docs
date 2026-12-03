@@ -37,6 +37,10 @@ Starting with **Q3 2026**, Telerik UI for WinForms NuGet packages are also avail
 
 This is the recommended installation path for new development. Both Visual Studio and the .NET CLI use NuGet.org by default.
 
+The Common package is [`Telerik.UI.for.WinForms.Common`](https://www.nuget.org/packages/Telerik.UI.for.WinForms.Common). Earlier packages used the ID `UI.for.WinForms.Common`. If you install `Telerik.UI.for.WinForms.GridView` or `Telerik.UI.for.WinForms.AllControls`, NuGet also installs Common as a dependency.
+
+For more package IDs, see the [available NuGet packages]({%slug winforms-available-nugets%}).
+
 ## Download from the Telerik NuGet server
 
 This method allows you to install Telerik UI for WinForms packages directly from the official Telerik NuGet server. To use this approach, you need to configure Visual Studio to connect to the Telerik NuGet server (**https://nuget.telerik.com/v3/index.json**) as a package source.
