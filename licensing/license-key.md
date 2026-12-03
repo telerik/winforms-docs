@@ -10,16 +10,20 @@ position: 1
 
 # Setting Up Your Telerik UI for WinForms License Key
 
-Starting with Q1 2025, Progress® Telerik® UI for WinForms requires a trial or commercial license key for activation. Use the `Telerik.Licensing` NuGet package with a `telerik-license.txt` license key file for the recommended activation path. Use a script key only when package-based activation is not possible or a host constraint requires direct assembly references. Examples include some plug-ins, add-ins, and isolated class libraries. A missing or invalid key causes [license activation errors and warnings]({%slug license-errors-warnings%}), and running applications may display watermarks or banners.
+Starting with Q1 2025, Progress® Telerik® UI for WinForms requires a trial or commercial license key for activation. Use the `Telerik.Licensing` NuGet package with a `telerik-license.txt` license key file for the recommended activation path. Use a script key when package-based activation is not possible, for example, because of a plug-in, add-in, or isolated class library constraint. A missing or invalid key causes [license activation errors and warnings]({%slug license-errors-warnings%}), and running applications may display watermarks or banners.
 
 ## Choosing the Right Activation Method
 
-Before you copy the license key or update your build pipeline, identify how your project consumes Telerik UI for WinForms:
+For local development on Windows, use the following steps:
 
-* Recommended: Use a `telerik-license.txt` file together with the `Telerik.Licensing` NuGet package. This is the preferred activation path for regular WinForms projects, local development, and CI builds.
-* Alternative: Use a script key source file only when the project references Telerik assemblies directly and cannot use the `Telerik.Licensing` package. In that scenario, the home-directory license file is not enough by itself.
+1. [Download your license key](#installing-a-license-key-manually) or use an [automatic installation option](#installing-a-license-key-automatically).
+1. Ensure that each project you build uses the `Telerik.Licensing` NuGet package.
+1. Place `telerik-license.txt` in `%AppData%\Telerik` for the Windows account that builds the project. The automatic options place the file there.
+1. Build the project and check the build output for [licensing warnings or errors]({%slug license-errors-warnings%}).
 
-Choose the script approach only if package-based activation is not available in your solution architecture or if you are dealing with a special host scenario that requires direct assembly references.
+The license file contains your license information. The `Telerik.Licensing` package reads it during the build. For details, see [package-based activation](#activating-nuget-based-telerik-ui-for-winforms-projects).
+
+Projects that reference Telerik assemblies directly can also use the package-based approach. If a project cannot use `Telerik.Licensing`, use the [script-key approach](#installing-a-license-key-in-projects-by-using-telerik-assembly-references-without-nuget-packages). For build pipelines, see [CI/CD license setup]({%slug add-license-to-ci-cd%}).
 
 >note Update your license key whenever you [renew or purchase a new Telerik license](#updating-your-license-key).
 
@@ -50,12 +54,12 @@ To install your license key by using the [Telerik UI for WinForms Visual Studio 
     ![Visual Studio menu path for downloading a Telerik license key](./images/install-license-key-VS-extensions.png)
 1. You might need to enter your Telerik credentials to log in to your [Telerik account](https://www.telerik.com/account/).
 
-The Visual Studio extension automatically downloads the license key file to your home directory (`%AppData%\Telerik`), which activates NuGet-based Telerik WinForms projects for the current Windows user account.
+The Visual Studio extension automatically downloads the license key file to `%AppData%\Telerik` for the current Windows user account. Projects that use `Telerik.Licensing` can use the file during the build.
 
 
 ### Installing a License Key with the Progress Control Panel
 
-To install your Telerik license key by using the [Progress Control Panel](https://docs.telerik.com/controlpanel/introduction), start the application. It automatically downloads the license key file to your home directory (`%AppData%\Telerik`), which activates NuGet-based Telerik WinForms projects for the current Windows user account.
+To install your Telerik license key by using the [Progress Control Panel](https://docs.telerik.com/controlpanel/introduction), start the application. It automatically downloads the license key file to `%AppData%\Telerik` for the current Windows user account. Projects that use `Telerik.Licensing` can use the file during the build.
 
 ### Installing a License Key with Telerik CLI
 
@@ -76,7 +80,7 @@ Use manual installation when you need to control where the license file is store
 1. Copy the downloaded `telerik-license.txt` license key file to one of the following locations:
 
 	* `%appdata%\Telerik\telerik-license.txt` to make it available for the current Windows user on the local machine.
-	* The project root folder to make it available only to that project.
+	* The project root folder, next to the project file.
 
 After you download `telerik-license.txt`, continue with the activation path that matches your project type.
 
@@ -91,35 +95,35 @@ This is the recommended activation path for Telerik UI for WinForms projects. Us
 
     * For Windows: `%AppData%\Telerik\telerik-license.txt`
     * For Mac/Linux: `~/.telerik/telerik-license.txt`
-    * Alternatively, copy the `telerik-license.txt` license key file to the root folder of your project. This makes the license key available only to this project. Do not commit the file to source control, as this is your personal license key.
+    * Alternatively, copy the `telerik-license.txt` license key file to the root folder of your project. Do not commit the file to source control, as this is your personal license key.
 
 1. Build the project.
 
 When you build the project, the `Telerik.Licensing` NuGet package automatically locates the license file and uses it to activate the WinForms controls.
 
->important Prefer this package-based activation model for new and existing projects whenever possible. Use the script-key approach only when the project cannot use `Telerik.Licensing` or must stay on a direct-assembly model for a special integration scenario.
+>important Prefer this package-based activation model for new and existing projects whenever possible, including projects that reference Telerik assemblies directly. Use the script-key approach when the project cannot use `Telerik.Licensing`.
 
 >note If your project does not use NuGet packages, use the script-key approach described in [Installing a License Key in Projects by Using Telerik Assembly References (Without NuGet Packages)](#installing-a-license-key-in-projects-by-using-telerik-assembly-references-without-nuget-packages).
 
 ## Using a License Key on a Windows Build Server or CI Agent
 
-For Windows continuous integration (CI), continue to use the package-based activation path. The critical detail is the Windows account that runs the build. The license file must exist for that account before restore and build start:
+For Windows continuous integration (CI), continue to use the package-based activation path. One option is to provide a license file to the build account:
 
 1. Store the contents of `telerik-license.txt` as a secure file or pipeline secret.
-1. Before the build, create `%AppData%\Telerik` for the build account and write `telerik-license.txt` to that folder. If you want per-project activation instead, copy the file next to the `.csproj` file.
+1. Before the build, create `%AppData%\Telerik` for the build account and write `telerik-license.txt` to that folder. Alternatively, copy the file next to the `.csproj` file.
 1. Restore NuGet packages and build the project or solution.
 
-The following article explains in detail how to set up the license key for use in CI/CD environments: [Adding Your License Key to CI/CD Services]({%slug add-license-to-ci-cd%}).
+For secure environment variable and secure-file alternatives, see [license setup for CI/CD services]({%slug add-license-to-ci-cd%}).
 
->important On self-hosted agents and Windows services, copy `telerik-license.txt` to the `%AppData%` profile of the account that actually runs the build. A license file in the profile of the user who configured the machine does not activate builds that run under a different account.
+>important If you use the user-profile location on a self-hosted agent or Windows service, copy `telerik-license.txt` to the `%AppData%` profile of the account that runs the build.
 
 ## Installing a License Key in Projects by Using Telerik Assembly References (Without NuGet Packages)
 
-Use this approach only as an alternative when the project references Telerik assemblies directly and does not use NuGet packages, or when package-based activation is not feasible because of a special hosting or integration constraint. In this model, a shared `telerik-license.txt` file in `%AppData%\Telerik` does not activate the project. Each project must compile a script key into the assembly.
+Use this approach when the project cannot use the `Telerik.Licensing` package, for example, because of a hosting or integration constraint. Without the package-based build step, a shared `telerik-license.txt` file in `%AppData%\Telerik` is not enough to activate the project. Each project must compile a script key into the assembly.
 
-Typical reasons to use this approach include solutions that must stay on assembly references, certain plug-ins or add-ins, and similar cases where the standard `Telerik.Licensing` package flow cannot be applied.
+Typical examples include certain plug-ins or add-ins and other cases where the standard `Telerik.Licensing` package flow cannot be applied. Direct Telerik assembly references alone do not require a script key if the project can use `Telerik.Licensing`.
 
-If you add the Telerik components to your project by referencing Telerik assemblies directly, add the license as a code snippet:
+If your project cannot use `Telerik.Licensing`, add the license as a code snippet:
 
 1. Go to the [License Keys page](https://www.telerik.com/account/your-licenses/license-keys) in your Telerik account.
 1. Click the **View Script Keys** button.
@@ -160,7 +164,7 @@ Use the following checks when a project still reports that no license key was fo
 
 ### Why does a file in the application directory not work?
 
-For NuGet-based activation, Telerik UI for WinForms looks for `telerik-license.txt` in `%AppData%\Telerik` or in the project root next to the `.csproj` file. The output folder, installed application folder, and current working directory are different locations and are not used for build-time activation.
+For package-based activation, place `telerik-license.txt` in `%AppData%\Telerik` for the build account or next to the `.csproj` file. An installed application or output folder is not the project folder. Copying the file there does not by itself provide the key to the build.
 
 ### Why does the build work locally but fail on the build server?
 
@@ -168,7 +172,7 @@ In most cases, the build server runs under a different Windows account. Copy the
 
 ### Why does a shared user-profile license file not work for non-NuGet projects?
 
-Projects that reference Telerik assemblies directly do not use file-based activation. They require a script key compiled into each project, so the shared `%AppData%\Telerik\telerik-license.txt` location does not replace the `TelerikLicense.cs` or `TelerikLicense.vb` file.
+Direct Telerik assembly references can use file-based activation when the project also uses `Telerik.Licensing`. Without that package-based build step, a shared `%AppData%\Telerik\telerik-license.txt` file does not replace a script key compiled into the project.
 
 When possible, move those projects to the `Telerik.Licensing` package model instead of maintaining the script-key flow.
 
@@ -178,8 +182,9 @@ Verify the following items before you continue troubleshooting:
 
 * The file name is exactly `telerik-license.txt`.
 * The project restores or installs the `Telerik.Licensing` NuGet package when you use file-based activation.
-* The file is in `%AppData%\Telerik` for the build account or next to the `.csproj` file.
-* The build server uses the same Windows account and profile path where you copied the file.
+* If you use a file without `TELERIK_LICENSE_PATH`, the file is in `%AppData%\Telerik` for the build account or next to the `.csproj` file.
+* If you use a user-profile file, the build server uses the account and profile path where you copied it.
+* The `TELERIK_LICENSE` and `TELERIK_LICENSE_PATH` environment variables are not selecting a different key. See the [license-key precedence FAQ]({%slug licensing-faq%}#what-happens-if-both-the-environment-variable-and-the-license-key-file-are-present) and [CI/CD setup]({%slug add-license-to-ci-cd%}).
 * You downloaded a new license key after a license renewal or a new purchase.
 
 ## Updating Your License Key
