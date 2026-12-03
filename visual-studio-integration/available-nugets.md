@@ -33,15 +33,14 @@ The `Telerik.UI.for.WinForms.AllControls` package contains all Telerik UI for Wi
 
 ## Separate Packages
 
-`Telerik_UI_for_WinForms_<version number>_NuGet_Dev.zip` contains `.nupkg` files for the separate packages for each Telerik assembly:
+`Telerik_UI_for_WinForms_<version number>_NuGet_Dev.zip` contains `.nupkg` files for separate packages. Examples include:
 
-* `Telerik.for.WinForms.Common`
-* `Telerik.for.WinForms.GridView`
-* `Telerik.for.WinForms.PdfViewer`
-* `Telerik.for.WinForms.Scheduler`
-* `Telerik.for.WinForms.Theme`
-* `Telerik.for.WinForms.SyntaxEditor`
-*  .etc
+* `Telerik.UI.for.WinForms.Common`
+* `Telerik.UI.for.WinForms.GridView`
+* `Telerik.UI.for.WinForms.PdfViewer`
+* `Telerik.UI.for.WinForms.Scheduler`
+* `Telerik.UI.for.WinForms.Themes`
+* `Telerik.UI.for.WinForms.SyntaxEditor`
 
 ## See Also
 
