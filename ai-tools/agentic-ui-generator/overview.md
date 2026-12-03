@@ -1,7 +1,7 @@
 ---
 title: Agentic UI Generator Overview
 page_title: Agentic UI Generator - Installation, Configuration, and Getting Started
-description: Install and configure the Telerik WinForms MCP Server for AI-powered code generation. Covers .NET 10 dnx and .NET 8/9 dotnet tool setup, .mcp.json configuration, Visual Studio and VS Code integration, license requirements, and troubleshooting.
+description: Install and configure the Telerik WinForms MCP Server for AI-powered code generation. Covers .NET 10 dnx, .mcp.json configuration, Visual Studio and VS Code integration, license requirements, and troubleshooting.
 components: ["general"]
 slug: agentic-ui-generator-overview
 previous_url: ai-mcp-server
@@ -61,8 +61,7 @@ To use the **Telerik WinForms MCP Server** you need:
 
 | Target Runtime | Required SDK | Invocation Method | Notes |
 |----------------|--------------|-------------------|-------|
-| **.NET 10 (Recommended)** | .NET 10 SDK (Preview 6 or newer) | `dnx` dynamic execution | Simplest approach; no prior install step |
-| .NET 8 / .NET 9 | .NET 8 or .NET 9 SDK | Local dotnet tool (`telerik-winforms-assistant.exe`) | `dnx` not supported; install tool manually |
+| **.NET 10** | .NET 10 SDK (Preview 6 or newer) | `dnx` dynamic execution | Simplest approach; no prior install step |
 
 ### License Requirements
 
@@ -94,43 +93,26 @@ This command automatically creates or updates the `.mcp.json` configuration file
 
 #### Install with .NET CLI Commands
 
-Another approach to install the Telerik WinForms MCP Server is to use .NET 10 or .NET 8/9 commands.
+Another approach to install the Telerik WinForms MCP Server is to use .NET 10 command.
 
-Beginning with **.NET 10** it can be executed directly via the `dnx` command. For .NET 8 and .NET 9 (where `dnx` is not available) you can install it as a local dotnet tool and invoke its executable.
+Beginning with **.NET 10** it can be executed directly via the `dnx` command.
 
 ### Summary of Installation Approaches
 
-| Aspect | .NET 8 / 9 | **.NET 10 (Recommended)** |
-|--------|------------|---------|
-| Availability of `dnx` | Not available | Available |
-| Install Command | `dotnet tool install --tool-path ./.tools Telerik.WinForms.MCP` | None (resolved on demand) |
-| Executable Path | `./.tools/telerik-winforms-assistant.exe` | Handled by `dnx` |
-| .mcp.json Command | `.\\.tools\\telerik-winforms-assistant.exe` | `dnx` |
-| .mcp.json Args | _None_ | `Telerik.WinForms.MCP`, `--yes` |
-| Update Version | Re-run tool install with `--version` or `tool update` | Handled by latest package resolved by `dnx` |
-| Offline Use | Requires prior tool install | Requires prior NuGet cache warm-up |
+| Aspect | .NET 10 |
+|--------|---------|
+| Availability of `dnx` | Available |
+| Install Command | None (resolved on demand) |
+| Executable Path | Handled by `dnx` |
+| .mcp.json Command | `dnx` |
+| .mcp.json Args | `Telerik.WinForms.MCP`, `--yes` |
+| Update Version | Handled by latest package resolved by `dnx` |
+| Offline Use | Requires prior NuGet cache warm-up |
 
-#### Server Installation
-
-##### .NET 10 (Recommended)
+#### Server Installation .NET 10
 
 No manual install step is needed. The `dnx` command will download and execute the NuGet package on demand.
 
-##### .NET 8 / .NET 9
-
-Install the MCP server as a local tool in your solution root (or another chosen path):
-
-```powershell
-dotnet tool install --tool-path ./.tools Telerik.WinForms.MCP
-```
-
-If updating:
-
-```powershell
-dotnet tool update --tool-path ./.tools Telerik.WinForms.MCP
-```
-
-This creates the executable at `./.tools/telerik-winforms-assistant.exe`.
 
 #### Configure the MCP Server (.mcp.json)
 
@@ -146,32 +128,6 @@ Use these settings when configuring the server in your MCP client:
 | Arguments | `Telerik.WinForms.MCP`, `--yes` |
 | Server Name | `telerik-winforms-assistant` (customizable) |
 
-
-##### .NET 8 / .NET 9 Configuration (`.mcp.json`)
-
-Add a `.mcp.json` file to your solution root (or to `%USERPROFILE%` for global usage):
-
-```json
-{
-  "servers": {
-    "telerik-winforms-assistant": {
-      "type": "stdio",
-      "command": ".\\.tools\\telerik-winforms-assistant.exe",
-      "env": {
-        "TELERIK_LICENSE_PATH": "THE_PATH_TO_YOUR_LICENSE_FILE"
-      }
-    }
-  }
-}
-```
-
-If you prefer embedding the license string directly:
-
-```json
-"env": {
-  "TELERIK_LICENSE": "YOUR_LICENSE_KEY"
-}
-```
 
 #### Configure MCP Server for a Specific Workspace
 
@@ -194,21 +150,6 @@ Add a `.mcp.json` file to your solution (root) folder. Choose the variant that m
 
 ```
 
-##### .NET 8 / .NET 9 Example
-```json
-{
-  "servers": {
-    "telerik-winforms-assistant": {
-      "type": "stdio",
-      "command": ".\\.tools\\telerik-winforms-assistant.exe",
-      "env": {
-        "TELERIK_LICENSE_PATH": "THE_PATH_TO_YOUR_LICENSE_FILE"
-      }
-    }
-  }
-}
-```
-
 You may substitute `TELERIK_LICENSE` instead of `TELERIK_LICENSE_PATH` (see License Configuration section below for details and recommendations). The `inputs` array is optional and not required for current functionality.
 
 After saving the file, restart Visual Studio and enable the `telerik-winforms-assistant` tool in the [Copilot Chat window's tool selection dropdown](https://learn.microsoft.com/en-us/visualstudio/ide/mcp-servers?view=vs-2022#configuration-example-with-github-mcp-server).
@@ -216,7 +157,7 @@ After saving the file, restart Visual Studio and enable the `telerik-winforms-as
 
 #### Global Setup
 
-To enable the server globally for all projects, add the `.mcp.json` file to your user directory (`%USERPROFILE%`, e.g., `C:\Users\YourName\.mcp.json`). The same distinction applies: use the executable path for .NET 8/9, or `dnx` for .NET 10.
+To enable the server globally for all projects, add the `.mcp.json` file to your user directory (`%USERPROFILE%`, e.g., `C:\Users\YourName\.mcp.json`). The same distinction applies: use the executable path for .NET 10.
 
 
 ### License Configuration
